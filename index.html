@@ -1,0 +1,3157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>X-Mint — Crypto-Financial &amp; Visa Concierge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* =========================================================
+     X-MINT // v6 — Dark Hero × Light Site (theatre opening)
+     ========================================================= */
+
+  :root {
+    --bg: #F2EDE2;
+    --bg-elev: #ECE6D7;
+    --bg-soft: #F7F2E6;
+    --bg-vault: #EEE7D4;
+    --bg-paper: #FAF6EB;
+    --bg-dark: #0E0C09;
+    --bg-dark-elev: #161310;
+
+    --ink: #14110D;
+    --ink-soft: #524C42;
+    --ink-mute: #8E867A;
+    --ink-faint: #BEB5A2;
+
+    --line: #D4CAB3;
+    --line-strong: #B5A98D;
+    --line-dark: rgba(212, 188, 138, 0.12);
+    --line-dark-strong: rgba(212, 188, 138, 0.25);
+
+    /* Antique gold */
+    --gold: #C9A96A;          /* lighter, brighter on dark */
+    --gold-dim: #9C7E3F;      /* on light bg */
+    --gold-deep: #7A6128;
+    --gold-soft: #E0C788;
+    --gold-pale: #E5DCC4;
+    --gold-rich: #6E5520;
+    --gold-bright: #F0D89A;   /* highlight on dark */
+
+    --gutter: 24px;
+    --max-w: 1320px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.01em;
+  }
+
+  /* === Layered background (light sections) === */
+  .light-bg-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .light-bg-layer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(120, 100, 60, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(120, 100, 60, 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .light-bg-layer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 800px 600px at 85% 10%, rgba(255, 220, 160, 0.35), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 10% 60%, rgba(255, 235, 195, 0.25), transparent 65%),
+      radial-gradient(ellipse 900px 600px at 50% 100%, rgba(220, 200, 165, 0.18), transparent 70%);
+    animation: ambient-shift 60s ease-in-out infinite;
+  }
+  @keyframes ambient-shift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-30px, 20px); }
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 250;
+    opacity: 0.45;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.15 0 0 0 0 0.1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection { background: var(--gold-dim); color: var(--bg-paper); }
+
+  .wrap {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    position: relative;
+  }
+
+  .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* ===== LIVE TICKER ===== */
+  .ticker {
+    background: var(--bg-dark);
+    color: var(--bg-paper);
+    overflow: hidden;
+    position: relative;
+    border-bottom: 1px solid var(--line-dark-strong);
+  }
+  .ticker-tag {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    background: var(--gold);
+    color: var(--bg-dark);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    z-index: 3;
+  }
+  .ticker-tag::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--bg-dark);
+    animation: live-pulse 2s ease-in-out infinite;
+  }
+  @keyframes live-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .ticker-mask {
+    padding: 12px 0 12px 130px;
+    position: relative;
+  }
+  .ticker-mask::before, .ticker-mask::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 80px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .ticker-mask::before { left: 130px; background: linear-gradient(90deg, var(--bg-dark), transparent); }
+  .ticker-mask::after { right: 0; background: linear-gradient(-90deg, var(--bg-dark), transparent); }
+  .ticker-track {
+    display: inline-flex;
+    gap: 40px;
+    white-space: nowrap;
+    animation: ticker-scroll 90s linear infinite;
+  }
+  .ticker-track:hover { animation-play-state: paused; }
+  @keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .ticker-pair { color: var(--gold-soft); font-weight: 600; }
+  .ticker-price { color: var(--bg-paper); font-feature-settings: "tnum"; }
+  .ticker-delta { font-size: 10.5px; padding: 2px 7px; border-radius: 2px; font-weight: 500; }
+  .ticker-delta.up { color: #8FB89A; background: rgba(143, 184, 154, 0.1); }
+  .ticker-delta.down { color: #D89B8A; background: rgba(216, 155, 138, 0.1); }
+  .ticker-delta.flat { color: #8E867A; background: rgba(142, 134, 122, 0.1); }
+  .ticker-sep { width: 1px; height: 14px; background: rgba(255, 252, 244, 0.15); align-self: center; }
+
+  /* ===== Status bar ===== */
+  .status-bar {
+    border-bottom: 1px solid var(--line-dark-strong);
+    background: rgba(14, 12, 9, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    color: var(--bg-paper);
+  }
+  .status-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px var(--gutter);
+    max-width: var(--max-w);
+    margin: 0 auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 250, 235, 0.55);
+  }
+  .status-left { display: flex; align-items: center; gap: 24px; }
+  .status-pulse {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 250, 235, 0.85);
+  }
+  .status-pulse::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 0 rgba(201, 169, 106, 0.6);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 106, 0.6); }
+    50% { box-shadow: 0 0 0 6px rgba(201, 169, 106, 0); }
+  }
+  .status-clocks { display: flex; gap: 24px; }
+  .status-clocks span b { color: rgba(255, 250, 235, 0.85); font-weight: 500; margin-right: 6px; }
+
+  /* ===== Header / Nav ===== */
+  header.nav {
+    position: sticky;
+    top: 33px;
+    z-index: 50;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    background: rgba(14, 12, 9, 0.78);
+    border-bottom: 1px solid var(--line-dark-strong);
+    color: var(--bg-paper);
+  }
+  /* Nav becomes light when scrolled past hero */
+  header.nav.light-mode {
+    background: rgba(242, 237, 226, 0.78);
+    border-bottom-color: var(--line);
+    color: var(--ink);
+  }
+  header.nav.light-mode .nav-links a { color: var(--ink-soft); }
+  header.nav.light-mode .nav-links a:hover { color: var(--ink); }
+  header.nav.light-mode .lang { color: var(--ink-mute); }
+  header.nav.light-mode .lang span.active { color: var(--ink); }
+  header.nav.light-mode .btn-ghost {
+    color: var(--ink);
+    border-color: var(--line-strong);
+    background: var(--bg-paper);
+  }
+  header.nav.light-mode .btn-ghost:hover {
+    background: var(--ink);
+    color: var(--bg-paper);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px var(--gutter);
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    transition: color 0.4s var(--ease);
+  }
+  .logo-mark {
+    width: 26px; height: 26px;
+    flex-shrink: 0;
+  }
+  .logo small {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: rgba(255, 250, 235, 0.5);
+    text-transform: uppercase;
+    margin-left: 8px;
+    padding-left: 12px;
+    border-left: 1px solid var(--line-dark-strong);
+    transition: all 0.4s var(--ease);
+  }
+  header.nav.light-mode .logo small {
+    color: var(--ink-mute);
+    border-left-color: var(--line);
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255, 250, 235, 0.7);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.25s var(--ease);
+    letter-spacing: -0.005em;
+  }
+  .nav-links a:hover { color: var(--gold-bright); }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .lang {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: rgba(255, 250, 235, 0.5);
+    letter-spacing: 0.16em;
+  }
+  .lang span.active { color: var(--gold-bright); }
+  .lang span { padding: 0 4px; cursor: pointer; }
+
+  /* ===== Buttons ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-paper);
+    color: var(--ink);
+    transition: all 0.3s var(--ease);
+    border-radius: 6px;
+    letter-spacing: -0.005em;
+  }
+  .btn:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg-paper);
+  }
+  .btn-solid {
+    background: var(--ink);
+    color: var(--bg-paper);
+    border-color: var(--ink);
+  }
+  .btn-solid:hover {
+    background: var(--gold-deep);
+    border-color: var(--gold-deep);
+  }
+  .btn-rich {
+    background: transparent;
+    border-color: var(--gold-rich);
+    color: var(--gold-rich);
+  }
+  .btn-rich:hover {
+    background: var(--gold-rich);
+    color: var(--bg-paper);
+  }
+  /* Dark-mode button (used in hero) */
+  .btn-dark-solid {
+    background: var(--gold);
+    color: var(--bg-dark);
+    border-color: var(--gold);
+  }
+  .btn-dark-solid:hover {
+    background: var(--gold-bright);
+    border-color: var(--gold-bright);
+    color: var(--bg-dark);
+  }
+  .btn-dark-ghost {
+    background: transparent;
+    color: var(--gold-soft);
+    border-color: var(--line-dark-strong);
+  }
+  .btn-dark-ghost:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+    border-color: var(--gold);
+  }
+  /* Nav ghost button */
+  .btn-ghost {
+    color: var(--gold-soft);
+    border-color: var(--line-dark-strong);
+    background: transparent;
+  }
+  .btn-ghost:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+    border-color: var(--gold);
+  }
+  .btn .arrow {
+    width: 12px; height: 12px;
+    transition: transform 0.3s var(--ease);
+  }
+  .btn:hover .arrow { transform: translate(2px, -2px); }
+
+  /* ===== HERO — DARK THEATRE ===== */
+  .hero {
+    background: var(--bg-dark);
+    color: var(--bg-paper);
+    position: relative;
+    overflow: hidden;
+    padding: 72px 0 100px;
+    isolation: isolate;
+  }
+
+  /* Dark hero textures */
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(212, 188, 138, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(212, 188, 138, 0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 80% 60% at center, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at center, black 30%, transparent 80%);
+  }
+  .hero-glow {
+    position: absolute;
+    width: 1200px; height: 1200px;
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(201, 169, 106, 0.18) 0%, rgba(201, 169, 106, 0.05) 30%, transparent 60%);
+    pointer-events: none;
+    animation: glow-breathe 12s ease-in-out infinite;
+  }
+  @keyframes glow-breathe {
+    0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.1); }
+  }
+
+  .hero .wrap {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 22px;
+    margin-bottom: 56px;
+    border-bottom: 1px solid var(--line-dark-strong);
+  }
+  .hero-meta-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-meta-left .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px rgba(201, 169, 106, 0.6);
+  }
+  .hero-meta-left .label { color: var(--gold-soft); }
+  .hero-meta-right {
+    display: flex;
+    gap: 24px;
+  }
+  .hero-meta-right span {
+    color: rgba(255, 250, 235, 0.5);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .hero-meta-right span b {
+    color: rgba(255, 250, 235, 0.85);
+    font-weight: 500;
+    margin-right: 6px;
+  }
+
+  /* === Centered logo crest === */
+  .crest-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .crest {
+    width: 130px;
+    height: 130px;
+    margin-bottom: 22px;
+    position: relative;
+    filter: drop-shadow(0 8px 32px rgba(201, 169, 106, 0.32));
+
+    /* Appear animation */
+    opacity: 0;
+    transform: scale(0.85);
+    animation: crest-appear 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+
+    /* 3D parallax setup */
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+  @keyframes crest-appear {
+    0% {
+      opacity: 0;
+      transform: scale(0.85) rotate(-8deg);
+      filter: drop-shadow(0 8px 32px rgba(201, 169, 106, 0));
+    }
+    60% {
+      filter: drop-shadow(0 8px 48px rgba(201, 169, 106, 0.5));
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      filter: drop-shadow(0 8px 32px rgba(201, 169, 106, 0.32));
+    }
+  }
+  .crest svg {
+    width: 100%; height: 100%;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Click burst */
+  .crest.spin svg {
+    animation: crest-spin 1.4s cubic-bezier(0.6, 0.05, 0.3, 1);
+  }
+  @keyframes crest-spin {
+    0%   { transform: rotateY(0deg) scale(1); filter: brightness(1); }
+    30%  { transform: rotateY(180deg) scale(1.08); filter: brightness(1.4); }
+    60%  { transform: rotateY(360deg) scale(1.12); filter: brightness(1.5); }
+    100% { transform: rotateY(720deg) scale(1); filter: brightness(1); }
+  }
+  .crest-burst {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle, rgba(240, 216, 154, 0.45) 0%, transparent 60%);
+  }
+  .crest.spin .crest-burst {
+    animation: burst-out 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes burst-out {
+    0%   { opacity: 0; transform: scale(0.5); }
+    25%  { opacity: 1; transform: scale(1.4); }
+    100% { opacity: 0; transform: scale(2.8); }
+  }
+
+  /* Internal SVG element appear staggers */
+  .crest-globe {
+    opacity: 0;
+    animation: fade-in-soft 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.0s forwards;
+  }
+  .crest-x {
+    opacity: 0;
+    transform-origin: center;
+    animation: x-stroke-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+  }
+  .crest-inner, .crest-caps, .crest-accents {
+    opacity: 0;
+    animation: fade-in-soft 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+  }
+  .crest-center {
+    opacity: 0;
+    transform-origin: 110px 110px;
+    transform-box: fill-box;
+    animation: center-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s forwards;
+  }
+  .crest-highlight {
+    opacity: 0;
+    animation: fade-in-soft 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1.7s forwards;
+  }
+  @keyframes fade-in-soft {
+    to { opacity: 1; }
+  }
+  @keyframes x-stroke-in {
+    0% { opacity: 0; transform: scale(0.7); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes center-pop {
+    0% { opacity: 0; transform: scale(0); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  /* Subtle rotating rings behind crest */
+  .crest::before {
+    content: "";
+    position: absolute;
+    inset: -32px;
+    border: 1px solid rgba(201, 169, 106, 0.14);
+    border-radius: 50%;
+    animation: rotate-slow 60s linear infinite, ring-appear 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1.0s backwards;
+  }
+  .crest::after {
+    content: "";
+    position: absolute;
+    inset: -56px;
+    border: 1px dashed rgba(201, 169, 106, 0.1);
+    border-radius: 50%;
+    animation: rotate-slow 90s linear infinite reverse, ring-appear 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.3s backwards;
+  }
+  @keyframes rotate-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes ring-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .crest-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    opacity: 0;
+    animation: tag-appear 1s cubic-bezier(0.22, 1, 0.36, 1) 1.9s forwards;
+  }
+  @keyframes tag-appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .crest-tag::before, .crest-tag::after {
+    content: "";
+    width: 32px; height: 1px;
+    background: var(--line-dark-strong);
+  }
+
+  .hero-headline {
+    font-size: clamp(32px, 4.8vw, 64px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    color: var(--bg-paper);
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 28px;
+  }
+  .hero-headline strong {
+    font-weight: 500;
+    color: var(--gold-bright);
+  }
+
+  .hero-sub {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: rgba(255, 250, 235, 0.7);
+    max-width: 560px;
+    margin: 0 auto 32px;
+    font-weight: 400;
+    text-align: center;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 80px;
+  }
+
+  /* === World map === */
+  .world-map-section {
+    position: relative;
+    margin-top: 16px;
+    padding-top: 56px;
+    border-top: 1px solid var(--line-dark-strong);
+  }
+  .world-map-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .world-map-meta .label {
+    color: var(--gold-soft);
+  }
+  .world-map-stats {
+    display: flex;
+    gap: 32px;
+  }
+  .world-map-stats span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 250, 235, 0.5);
+  }
+  .world-map-stats span b {
+    color: var(--gold-bright);
+    font-weight: 500;
+    margin-right: 6px;
+  }
+  .world-map-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2.2 / 1;
+    max-height: 480px;
+  }
+  .world-map-wrap svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .map-dot {
+    fill: var(--gold-bright);
+    transform-origin: center;
+    transform-box: fill-box;
+    transition: r 0.3s var(--ease), fill 0.3s var(--ease);
+  }
+  .map-pulse {
+    fill: var(--gold);
+    opacity: 0;
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: map-pulse-anim 3s ease-out infinite;
+  }
+  @keyframes map-pulse-anim {
+    0% { opacity: 0.6; transform: scale(1); }
+    100% { opacity: 0; transform: scale(4); }
+  }
+  .map-label {
+    fill: var(--gold-soft);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: fill 0.3s var(--ease);
+    pointer-events: none;
+  }
+
+  /* Interactive hub group */
+  .hub {
+    cursor: pointer;
+  }
+  .hub:hover .map-dot {
+    fill: #FFEFC2;
+    r: 5;
+  }
+  .hub:hover .map-label {
+    fill: var(--gold-bright);
+  }
+
+  /* Tooltip for hubs */
+  .hub-tooltip {
+    position: absolute;
+    background: rgba(8, 7, 5, 0.95);
+    border: 1px solid rgba(201, 169, 106, 0.4);
+    border-radius: 6px;
+    padding: 14px 18px;
+    min-width: 200px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(201, 169, 106, 0.1) inset;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 16px)) scale(0.92);
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+    z-index: 5;
+  }
+  .hub-tooltip.visible {
+    opacity: 1;
+    transform: translate(-50%, calc(-100% - 14px)) scale(1);
+  }
+  .hub-tooltip::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 10px;
+    height: 10px;
+    background: rgba(8, 7, 5, 0.95);
+    border-right: 1px solid rgba(201, 169, 106, 0.4);
+    border-bottom: 1px solid rgba(201, 169, 106, 0.4);
+  }
+  .tooltip-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(201, 169, 106, 0.15);
+  }
+  .tooltip-city {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--gold-bright);
+    text-transform: uppercase;
+  }
+  .tooltip-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 250, 235, 0.95);
+    font-feature-settings: "tnum";
+  }
+  .tooltip-coords {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: rgba(255, 250, 235, 0.5);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .tooltip-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--gold-soft);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tooltip-status::before {
+    content: "";
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #8FB89A;
+    box-shadow: 0 0 6px #8FB89A;
+  }
+  /* Nearest hub indicator */
+  .hub.nearest .map-dot {
+    fill: #FFEFC2;
+    r: 5;
+  }
+  .hub.nearest .map-pulse {
+    fill: #FFEFC2;
+  }
+  .hub-nearest-badge {
+    position: absolute;
+    background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+    color: var(--bg-dark);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 4;
+    transform: translate(-50%, calc(-100% - 18px));
+    box-shadow: 0 4px 16px rgba(201, 169, 106, 0.5),
+                0 0 0 1px rgba(240, 216, 154, 0.3) inset;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease) 1s;
+  }
+  .hub-nearest-badge.visible {
+    opacity: 1;
+  }
+  .hub-nearest-badge::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 8px; height: 8px;
+    background: var(--gold);
+  }
+
+  .map-coord-line {
+    stroke: rgba(201, 169, 106, 0.35);
+    stroke-width: 0.4;
+    stroke-dasharray: 2 2;
+  }
+
+  /* === Stats bar at bottom of hero === */
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 48px;
+    border-top: 1px solid var(--line-dark-strong);
+  }
+  .hero-fact {
+    padding: 18px 24px 0 0;
+    border-right: 1px solid var(--line-dark-strong);
+  }
+  .hero-fact:last-child { border-right: none; padding-right: 0; }
+  .hero-fact-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 250, 235, 0.45);
+    margin-bottom: 8px;
+  }
+  .hero-fact-value {
+    font-size: 13.5px;
+    color: var(--gold-bright);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+  }
+
+  /* ===== Section base (light) ===== */
+  section.block {
+    padding: 100px 0;
+    position: relative;
+    z-index: 1;
+  }
+  section.block + section.block {
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 980px) {
+    section.block { padding: 64px 0; }
+  }
+
+  .head {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 64px;
+    margin-bottom: 48px;
+    align-items: end;
+  }
+  .head-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .head-meta .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .head-meta .label::before {
+    content: "";
+    width: 24px; height: 1px;
+    background: var(--gold-dim);
+  }
+  .head-meta p {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 320px;
+    font-weight: 400;
+  }
+  .head h2 {
+    font-size: clamp(28px, 3.4vw, 46px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+  .head h2 strong {
+    font-weight: 500;
+    color: var(--gold-deep);
+  }
+
+  /* ===== OPS BOARD ===== */
+  .ops-board {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-elev);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .ops-label {
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ops-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .ops-cell {
+    padding: 26px 24px;
+    border-right: 1px solid var(--line);
+  }
+  .ops-cell:last-child { border-right: none; }
+  .ops-city {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ops-city::before {
+    content: "";
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    animation: pulse-light 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-light {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(156, 126, 63, 0.5); }
+    50% { box-shadow: 0 0 0 6px rgba(156, 126, 63, 0); }
+  }
+  .ops-time {
+    font-size: 26px;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 8px;
+    font-feature-settings: "tnum";
+    letter-spacing: -0.03em;
+  }
+  .ops-coords {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--ink-mute);
+    letter-spacing: 0.04em;
+  }
+
+  /* ===== SERVICES ===== */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--line);
+    background: var(--bg-paper);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .service-card {
+    padding: 32px 30px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.5s var(--ease);
+    cursor: pointer;
+  }
+  .service-card:nth-child(2n) { border-right: none; }
+  .service-card:nth-last-child(-n+2) { border-bottom: none; }
+  .service-card:hover { background: var(--bg-soft); }
+  .service-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(156, 126, 63, 0.07), transparent 50%);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease);
+    pointer-events: none;
+  }
+  .service-card:hover::after { opacity: 1; }
+  .service-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+  .service-arrow {
+    width: 14px; height: 14px;
+    color: var(--ink-mute);
+    transition: all 0.3s var(--ease);
+  }
+  .service-card:hover .service-arrow {
+    color: var(--gold-deep);
+    transform: translate(3px, -3px);
+  }
+  .service-card h3 {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .service-en {
+    margin-bottom: 16px;
+    color: var(--ink-mute);
+    font-size: 10px;
+  }
+  .service-desc {
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    max-width: 460px;
+    font-weight: 400;
+  }
+  .service-list {
+    list-style: none;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .service-list li {
+    font-size: 13px;
+    color: var(--ink-soft);
+    padding: 7px 0;
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    line-height: 1.4;
+  }
+  .service-list li::before {
+    content: counter(item, decimal-leading-zero);
+    counter-increment: item;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--gold-deep);
+    min-width: 22px;
+  }
+  .service-list { counter-reset: item; }
+
+  /* ===== PROCESS ===== */
+  .process-block { background: var(--bg-elev); }
+  .process-track { position: relative; margin-top: 24px; }
+  .process-track::before {
+    content: "";
+    position: absolute;
+    top: 64px;
+    left: 0; right: 0;
+    height: 1px;
+    background: var(--line-strong);
+  }
+  .process-track::after {
+    content: "";
+    position: absolute;
+    top: 64px;
+    left: 0;
+    height: 1px;
+    width: 0;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    z-index: 1;
+    animation: trace 8s ease-in-out infinite;
+  }
+  @keyframes trace {
+    0% { width: 0; left: 0; }
+    50% { width: 30%; }
+    100% { width: 0; left: 100%; }
+  }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    position: relative;
+    z-index: 2;
+  }
+  .step { padding-top: 64px; position: relative; }
+  .step::before {
+    content: "";
+    position: absolute;
+    top: 44px; left: 0;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elev);
+    box-shadow: 0 0 0 5px var(--bg-elev);
+    transition: all 0.3s var(--ease);
+  }
+  .step:hover::before {
+    background: var(--gold-dim);
+    border-color: var(--gold-dim);
+  }
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 14px;
+  }
+  .step h3 {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.018em;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .step p {
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  .step-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ===== WHY ===== */
+  .why-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border: 1px solid var(--line);
+    background: var(--bg-paper);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .why-item {
+    padding: 26px 26px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: background 0.5s var(--ease);
+  }
+  .why-item:nth-child(3n) { border-right: none; }
+  .why-item:nth-last-child(-n+3) { border-bottom: none; }
+  .why-item:hover { background: var(--bg-soft); }
+  .why-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .why-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--gold-deep);
+  }
+  .why-icon {
+    width: 14px; height: 14px;
+    color: var(--ink-mute);
+  }
+  .why-content h3 {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .why-content p {
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  /* ===== VISA TIERS ===== */
+  .visa-tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .tier {
+    padding: 26px 26px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-paper);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.4s var(--ease);
+  }
+  .tier:hover {
+    border-color: var(--line-strong);
+    background: var(--bg-soft);
+  }
+  .tier.featured {
+    background: var(--bg-paper);
+    border-color: var(--gold-dim);
+    box-shadow: 0 12px 36px -16px rgba(156, 126, 63, 0.25);
+  }
+  .tier.featured:hover {
+    background: var(--bg-paper);
+    border-color: var(--gold-deep);
+  }
+  .tier-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .tier-num { color: var(--ink-mute); }
+  .tier-name {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    margin-bottom: 4px;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .tier-en {
+    margin-bottom: 18px;
+    color: var(--ink-mute);
+  }
+  .tier-desc {
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.5;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+    font-weight: 400;
+  }
+  .tier-features {
+    list-style: none;
+    margin-bottom: 22px;
+    flex-grow: 1;
+  }
+  .tier-features li {
+    padding: 7px 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.4;
+    font-weight: 400;
+  }
+  .tier-features svg {
+    width: 11px; height: 11px;
+    color: var(--gold-deep);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .tier-tag {
+    background: var(--gold-dim);
+    color: var(--bg-paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 4px;
+  }
+
+  /* ===== PRIVATE DESK ===== */
+  .private-block {
+    background: var(--bg-vault);
+    position: relative;
+    overflow: hidden;
+  }
+  .private-block::before {
+    content: "";
+    position: absolute;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(156, 126, 63, 0.16) 0%, transparent 60%);
+    top: -200px; right: -200px;
+    pointer-events: none;
+  }
+  .private-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .private-block h2 {
+    font-size: clamp(28px, 3.6vw, 44px);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 22px;
+    color: var(--ink);
+  }
+  .private-block h2 strong {
+    color: var(--gold-rich);
+    font-weight: 500;
+  }
+  .label-rich {
+    color: var(--gold-rich);
+    margin-bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .label-rich::before {
+    content: "";
+    width: 24px; height: 1px;
+    background: var(--gold-rich);
+  }
+  .private-block p {
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 24px;
+    max-width: 520px;
+    font-weight: 400;
+  }
+  .private-features {
+    list-style: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: rgba(250, 246, 235, 0.5);
+    backdrop-filter: blur(4px);
+  }
+  .private-features li {
+    padding: 13px 22px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+  }
+  .private-features li:last-child { border-bottom: none; }
+  .private-features li span:first-child { color: var(--ink-soft); font-weight: 400; }
+  .private-features li span:last-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold-rich);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ===== CASES ===== */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .case {
+    padding: 24px 22px;
+    border: 1px solid var(--line);
+    background: var(--bg-paper);
+    border-radius: 8px;
+    transition: all 0.4s var(--ease);
+    position: relative;
+    overflow: hidden;
+  }
+  .case::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    transition: left 0.7s var(--ease);
+  }
+  .case:hover::before { left: 100%; }
+  .case:hover {
+    border-color: var(--line-strong);
+    background: var(--bg-soft);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px -16px rgba(60, 45, 20, 0.15);
+  }
+  .case-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .case-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .case-id b { color: var(--gold-deep); font-weight: 600; }
+  .case-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .case h3 {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+    color: var(--ink);
+    min-height: 0;
+  }
+  .case-foot {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .case-coord {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink-mute);
+  }
+  .case-result {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold-deep);
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== FAQ ===== */
+  .faq-block { background: var(--bg-elev); }
+  .faq-list {
+    max-width: 880px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-paper);
+    overflow: hidden;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    transition: background 0.3s var(--ease);
+  }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-item:hover { background: var(--bg-soft); }
+  .faq-item.open { background: var(--bg-soft); }
+  .faq-q-wrap {
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+  }
+  .faq-q-text {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    transition: color 0.3s var(--ease);
+  }
+  .faq-item:hover .faq-q-text,
+  .faq-item.open .faq-q-text { color: var(--gold-deep); }
+  .faq-toggle {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-mute);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s var(--ease);
+  }
+  .faq-item:hover .faq-toggle,
+  .faq-item.open .faq-toggle {
+    border-color: var(--gold-deep);
+    color: var(--gold-deep);
+  }
+  .faq-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    margin-bottom: 4px;
+  }
+  /* Collapsible answer */
+  .faq-a-wrap {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s var(--ease);
+  }
+  .faq-item.open .faq-a-wrap {
+    max-height: 280px;
+  }
+  .faq-a {
+    padding: 0 24px 18px;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    line-height: 1.55;
+    max-width: 700px;
+    font-weight: 400;
+  }
+
+  /* ===== CTA — DARK CLOSING ===== */
+  .cta-block {
+    text-align: center;
+    padding: 110px 0;
+    background: var(--bg-dark);
+    color: var(--bg-paper);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .cta-block::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(212, 188, 138, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(212, 188, 138, 0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 60% at center, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at center, black 30%, transparent 80%);
+    pointer-events: none;
+  }
+  .cta-block::after {
+    content: "";
+    position: absolute;
+    width: 1100px; height: 1100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201, 169, 106, 0.2) 0%, rgba(201, 169, 106, 0.05) 30%, transparent 60%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .cta-block .wrap { position: relative; z-index: 2; }
+  .cta-mini-crest {
+    width: 64px; height: 64px;
+    margin: 0 auto 32px;
+    filter: drop-shadow(0 4px 16px rgba(201, 169, 106, 0.35));
+  }
+  .cta-mini-crest svg { width: 100%; height: 100%; }
+  .cta-block .label {
+    margin-bottom: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold-soft);
+  }
+  .cta-block .label::before, .cta-block .label::after {
+    content: "";
+    width: 24px; height: 1px;
+    background: var(--gold);
+  }
+  .cta-block h2 {
+    font-size: clamp(32px, 4.6vw, 64px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    margin-bottom: 18px;
+    color: var(--bg-paper);
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-block h2 strong {
+    color: var(--gold-bright);
+    font-weight: 500;
+  }
+  .cta-block p {
+    color: rgba(255, 250, 235, 0.7);
+    font-size: 15px;
+    max-width: 520px;
+    margin: 0 auto 28px;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+  .cta-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    background: var(--bg-dark);
+    color: var(--bg-paper);
+    padding: 80px 0 32px;
+    position: relative;
+    border-top: 1px solid var(--line-dark-strong);
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--line-dark-strong);
+  }
+  .foot-brand { max-width: 380px; }
+  .foot-brand .logo { color: var(--bg-paper); }
+  .foot-brand .logo small {
+    color: rgba(255, 250, 235, 0.5);
+    border-color: var(--line-dark-strong);
+  }
+  .foot-brand p {
+    color: rgba(255, 250, 235, 0.7);
+    font-size: 14px;
+    line-height: 1.55;
+    margin-top: 22px;
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .foot-brand .label {
+    color: rgba(255, 250, 235, 0.4);
+    font-size: 9.5px;
+  }
+  .foot-col h4 {
+    margin-bottom: 22px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 250, 235, 0.5);
+  }
+  .foot-col ul { list-style: none; }
+  .foot-col li { margin-bottom: 11px; }
+  .foot-col a {
+    color: rgba(255, 250, 235, 0.75);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s var(--ease);
+    font-weight: 400;
+  }
+  .foot-col a:hover { color: var(--gold-bright); }
+  .foot-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: rgba(255, 250, 235, 0.4);
+    text-transform: uppercase;
+  }
+  .foot-bottom-right { display: flex; gap: 24px; }
+  .foot-bottom a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s var(--ease);
+  }
+  .foot-bottom a:hover { color: var(--gold-bright); }
+
+  /* ===== Reveal ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 1s var(--ease), transform 1s var(--ease);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1100px) {
+    .hero-meta-right { display: none; }
+    .hero-facts { grid-template-columns: 1fr 1fr; }
+    .hero-fact:nth-child(2) { border-right: none; }
+    .head { grid-template-columns: 1fr; gap: 32px; margin-bottom: 48px; }
+    .ops-grid { grid-template-columns: repeat(3, 1fr); gap: 0; }
+    .ops-cell:nth-child(3) { border-right: none; }
+    .ops-cell:nth-child(4), .ops-cell:nth-child(5) { border-top: 1px solid var(--line); }
+    .services-grid, .why-list, .visa-tiers, .cases-grid { grid-template-columns: 1fr 1fr; gap: 0; }
+    .why-item:nth-child(3n) { border-right: 1px solid var(--line); }
+    .why-item:nth-child(2n) { border-right: none; }
+    .visa-tiers, .cases-grid { gap: 12px; }
+    .private-grid { grid-template-columns: 1fr; gap: 48px; }
+    .process-grid { grid-template-columns: 1fr 1fr; gap: 48px 32px; }
+    .process-track::before, .process-track::after { display: none; }
+    .step::before { display: none; }
+    .step { padding-top: 32px; border-top: 1px solid var(--line); }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .crest { width: 110px; height: 110px; }
+  }
+  @media (max-width: 700px) {
+    :root { --gutter: 18px; }
+    .hero-meta { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .hero-facts, .ops-grid, .services-grid, .why-list, .visa-tiers, .cases-grid, .foot-grid { grid-template-columns: 1fr; }
+    .hero-fact, .ops-cell, .service-card, .why-item { border-right: none !important; }
+    .service-card, .why-item, .ops-cell { padding: 32px 22px; }
+    .nav-links, .status-clocks { display: none; }
+    section.block { padding: 72px 0; }
+    .hero { padding: 60px 0 80px; }
+    .process-grid { grid-template-columns: 1fr; }
+    .foot-bottom { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .ticker-tag { padding: 0 12px; font-size: 9px; }
+    .ticker-mask { padding-left: 100px; }
+    .world-map-stats { display: none; }
+    .crest { width: 90px; height: 90px; margin-bottom: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="light-bg-layer"></div>
+
+<!-- ============== LIVE TICKER ============== -->
+<div class="ticker">
+  <div class="ticker-tag">Live · Markets</div>
+  <div class="ticker-mask">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item"><span class="ticker-pair">Loading…</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============== STATUS BAR ============== -->
+<div class="status-bar">
+  <div class="status-inner">
+    <div class="status-left">
+      <span class="status-pulse">Operations · Active</span>
+      <span>Sovereign jurisdictions · 50+</span>
+    </div>
+    <div class="status-clocks">
+      <span><b>FRA</b><span id="t-fra">—</span></span>
+      <span><b>MOW</b><span id="t-mow">—</span></span>
+      <span><b>DXB</b><span id="t-dxb">—</span></span>
+      <span><b>SGP</b><span id="t-sgp">—</span></span>
+      <span><b>LDN</b><span id="t-ldn">—</span></span>
+      <span><b>HKG</b><span id="t-hkg">—</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============== NAV ============== -->
+<header class="nav" id="navBar">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">
+        <!-- Mini X-Mint crest -->
+        <svg viewBox="0 0 28 28" fill="none">
+          <defs>
+            <linearGradient id="goldGradMini" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F0D89A"/>
+              <stop offset="100%" stop-color="#9C7E3F"/>
+            </linearGradient>
+          </defs>
+          <circle cx="14" cy="14" r="11" stroke="url(#goldGradMini)" stroke-width="0.7" opacity="0.5"/>
+          <path d="M14 3 V25 M3 14 H25" stroke="url(#goldGradMini)" stroke-width="0.5" opacity="0.3"/>
+          <path d="M7 7 L21 21 M21 7 L7 21" stroke="url(#goldGradMini)" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>X-MINT <small>LLC. Group</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#process">Протокол</a></li>
+      <li><a href="#tiers">Визы</a></li>
+      <li><a href="#private">Private Desk</a></li>
+      <li><a href="#cases">Кейсы</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang"><span class="active">RU</span> / <span>EN</span></div>
+      <a href="#cta" class="btn btn-ghost">
+        Связаться
+        <svg class="arrow" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============== HERO — DARK THEATRE ============== -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+
+  <div class="wrap">
+    <div class="hero-meta">
+      <div class="hero-meta-left">
+        <span class="dot"></span>
+        <span class="label">X-Mint // Crypto-Financial &amp; Visa Concierge</span>
+      </div>
+      <div class="hero-meta-right">
+        <span><b>Est.</b>2024</span>
+        <span><b>Operations</b>50+</span>
+        <span><b>Channel</b>24/7</span>
+      </div>
+    </div>
+
+    <!-- ===== Centered crest (your logo as SVG, baroque-style) ===== -->
+    <div class="crest-area">
+      <div class="crest" id="heroCrest">
+        <div class="crest-burst"></div>
+        <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F4DDA0"/>
+              <stop offset="35%" stop-color="#D7B677"/>
+              <stop offset="70%" stop-color="#A78343"/>
+              <stop offset="100%" stop-color="#8F7335"/>
+            </linearGradient>
+            <linearGradient id="goldGradMedium" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E5C885"/>
+              <stop offset="100%" stop-color="#A78343"/>
+            </linearGradient>
+            <linearGradient id="goldGradSoft" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E0C788" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#9C7E3F" stop-opacity="0.35"/>
+            </linearGradient>
+            <filter id="goldGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- ===== Globe rings (background) ===== -->
+          <g class="crest-globe">
+            <circle cx="110" cy="110" r="68" stroke="url(#goldGradSoft)" stroke-width="1.2" fill="none"/>
+            <ellipse cx="110" cy="110" rx="68" ry="24" stroke="url(#goldGradSoft)" stroke-width="0.7" fill="none"/>
+            <ellipse cx="110" cy="110" rx="24" ry="68" stroke="url(#goldGradSoft)" stroke-width="0.7" fill="none"/>
+            <ellipse cx="110" cy="110" rx="48" ry="68" stroke="url(#goldGradSoft)" stroke-width="0.5" fill="none" opacity="0.6"/>
+            <line x1="42" y1="110" x2="178" y2="110" stroke="url(#goldGradSoft)" stroke-width="0.5"/>
+            <line x1="110" y1="42" x2="110" y2="178" stroke="url(#goldGradSoft)" stroke-width="0.5"/>
+            <!-- meridian dots -->
+            <circle cx="110" cy="42" r="1.2" fill="url(#goldGradSoft)"/>
+            <circle cx="110" cy="178" r="1.2" fill="url(#goldGradSoft)"/>
+            <circle cx="42" cy="110" r="1.2" fill="url(#goldGradSoft)"/>
+            <circle cx="178" cy="110" r="1.2" fill="url(#goldGradSoft)"/>
+          </g>
+
+          <!-- ===== X — outer baroque strokes ===== -->
+          <g class="crest-x" filter="url(#goldGlow)">
+            <!-- Main diagonal: top-left to bottom-right -->
+            <path d="M44 32 L176 188"
+                  stroke="url(#goldGrad)" stroke-width="16" stroke-linecap="square" fill="none"/>
+            <!-- Main diagonal: top-right to bottom-left -->
+            <path d="M176 32 L44 188"
+                  stroke="url(#goldGrad)" stroke-width="16" stroke-linecap="square" fill="none"/>
+          </g>
+
+          <!-- ===== Inner channel — gives that "embossed" look ===== -->
+          <g class="crest-inner">
+            <path d="M52 38 L168 182" stroke="#0A0907" stroke-width="3.5" stroke-linecap="square" fill="none" opacity="0.6"/>
+            <path d="M168 38 L52 182" stroke="#0A0907" stroke-width="3.5" stroke-linecap="square" fill="none" opacity="0.6"/>
+          </g>
+
+          <!-- ===== Baroque ornamental flourishes ===== -->
+          <!-- Small triangular caps at each tip — like serif terminals -->
+          <g class="crest-caps" fill="url(#goldGrad)">
+            <!-- Top-left tip -->
+            <path d="M40 28 L52 28 L48 40 Z"/>
+            <!-- Top-right tip -->
+            <path d="M168 28 L180 28 L172 40 Z"/>
+            <!-- Bottom-left tip -->
+            <path d="M40 192 L52 192 L48 180 Z"/>
+            <!-- Bottom-right tip -->
+            <path d="M168 192 L180 192 L172 180 Z"/>
+          </g>
+
+          <!-- ===== Inner accent strokes — baroque inside marks ===== -->
+          <g class="crest-accents" stroke="url(#goldGradMedium)" stroke-width="2.5" stroke-linecap="round" fill="none">
+            <!-- Inner mirror cuts inside the X strokes -->
+            <path d="M70 70 L100 100"/>
+            <path d="M150 70 L120 100"/>
+            <path d="M70 150 L100 120"/>
+            <path d="M150 150 L120 120"/>
+          </g>
+
+          <!-- ===== Center diamond / monogram pivot ===== -->
+          <g class="crest-center">
+            <rect x="105" y="105" width="10" height="10"
+                  fill="url(#goldGrad)" transform="rotate(45 110 110)"/>
+            <rect x="107" y="107" width="6" height="6"
+                  fill="#0A0907" transform="rotate(45 110 110)" opacity="0.7"/>
+          </g>
+
+          <!-- ===== Highlight stroke — top edge polish ===== -->
+          <g class="crest-highlight" opacity="0.75">
+            <path d="M48 34 L172 184" stroke="#F8E3AF" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+            <path d="M172 34 L48 184" stroke="#F8E3AF" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          </g>
+        </svg>
+      </div>
+      <div class="crest-tag">X-Mint LLC. Group</div>
+    </div>
+
+    <h1 class="hero-headline">
+      Один консьерж от&nbsp;<strong>USDT</strong> до&nbsp;<strong>визы</strong>
+    </h1>
+
+    <p class="hero-sub">
+      Криптообмен, переводы и&nbsp;визовое сопровождение&nbsp;— через одного менеджера. Срочные кейсы от&nbsp;4&nbsp;часов.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#cta" class="btn btn-dark-solid">
+        Открыть кейс
+        <svg class="arrow" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+      <a href="#private" class="btn btn-dark-ghost">Private Desk</a>
+    </div>
+
+    <!-- ===== World map ===== -->
+    <div class="world-map-section">
+      <div class="world-map-meta">
+        <span class="label">Operations · Global Footprint</span>
+        <div class="world-map-stats">
+          <span><b>Hubs</b>6</span>
+          <span><b>Jurisdictions</b>50+</span>
+          <span><b>Active 24/7</b></span>
+        </div>
+      </div>
+      <div class="world-map-wrap" id="worldMap">
+        <svg viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          <!-- Stylized continents as dotted/abstract shapes -->
+          <g fill="rgba(201, 169, 106, 0.15)" stroke="rgba(201, 169, 106, 0.25)" stroke-width="0.5">
+            <!-- North America -->
+            <path d="M120 90 Q90 110 80 150 Q75 200 110 240 Q150 270 180 250 Q200 220 195 180 Q190 140 175 120 Q150 95 120 90 Z"/>
+            <!-- South America -->
+            <path d="M220 280 Q210 310 215 350 Q230 390 245 410 Q260 415 270 395 Q280 360 270 320 Q255 285 235 275 Q225 275 220 280 Z"/>
+            <!-- Europe -->
+            <path d="M460 100 Q445 115 450 140 Q465 155 490 150 Q510 140 515 120 Q510 100 490 92 Q470 90 460 100 Z"/>
+            <!-- Africa -->
+            <path d="M475 190 Q460 220 465 270 Q470 320 490 350 Q510 360 525 340 Q540 300 535 250 Q525 210 510 195 Q490 188 475 190 Z"/>
+            <!-- Russia / Middle East -->
+            <path d="M530 80 Q520 110 540 130 Q580 140 640 130 Q700 115 720 95 Q700 80 660 75 Q590 70 530 80 Z"/>
+            <!-- Middle East -->
+            <path d="M540 165 Q530 185 545 200 Q565 205 580 195 Q585 175 575 165 Q555 158 540 165 Z"/>
+            <!-- South Asia -->
+            <path d="M650 170 Q640 195 660 220 Q685 230 705 215 Q715 195 705 175 Q680 165 650 170 Z"/>
+            <!-- East Asia -->
+            <path d="M740 130 Q725 160 740 200 Q770 215 800 195 Q815 165 800 135 Q775 122 740 130 Z"/>
+            <!-- Southeast Asia -->
+            <path d="M760 240 Q750 260 770 275 Q790 280 800 265 Q800 248 785 240 Q770 235 760 240 Z"/>
+            <!-- Australia -->
+            <path d="M820 320 Q800 335 815 360 Q855 375 885 360 Q900 340 880 320 Q850 312 820 320 Z"/>
+          </g>
+
+          <!-- Coordinate grid lines -->
+          <g stroke="rgba(201, 169, 106, 0.08)" stroke-width="0.4">
+            <line x1="0" y1="115" x2="1000" y2="115"/>
+            <line x1="0" y1="230" x2="1000" y2="230"/>
+            <line x1="0" y1="345" x2="1000" y2="345"/>
+            <line x1="200" y1="0" x2="200" y2="460"/>
+            <line x1="400" y1="0" x2="400" y2="460"/>
+            <line x1="600" y1="0" x2="600" y2="460"/>
+            <line x1="800" y1="0" x2="800" y2="460"/>
+          </g>
+
+          <!-- Connection arcs between hubs with running light pulse -->
+          <g class="map-routes" stroke-width="0.6" fill="none">
+            <!-- Static base lines -->
+            <g stroke="rgba(201, 169, 106, 0.18)" stroke-dasharray="3 3">
+              <path d="M440 122 Q470 110 482 130"/>
+              <path d="M482 130 Q520 115 560 105"/>
+              <path d="M560 105 Q580 130 600 175"/>
+              <path d="M482 130 Q540 145 600 175"/>
+              <path d="M600 175 Q650 200 780 270"/>
+              <path d="M600 175 Q700 175 780 175"/>
+              <path d="M780 175 Q790 220 780 270"/>
+            </g>
+            <!-- Animated running pulse on key route -->
+            <path id="route-pulse-1"
+                  d="M482 130 Q520 115 560 105 Q580 130 600 175 Q650 200 780 270"
+                  stroke="rgba(240, 216, 154, 0.85)"
+                  stroke-width="1.4"
+                  stroke-dasharray="2 200"
+                  stroke-linecap="round"
+                  pathLength="200"
+                  filter="url(#routeGlow)">
+              <animate attributeName="stroke-dashoffset"
+                       from="200" to="0"
+                       dur="6s" repeatCount="indefinite"/>
+            </path>
+            <path id="route-pulse-2"
+                  d="M440 122 Q470 110 482 130 Q540 145 600 175"
+                  stroke="rgba(240, 216, 154, 0.7)"
+                  stroke-width="1.2"
+                  stroke-dasharray="2 140"
+                  stroke-linecap="round"
+                  pathLength="140"
+                  filter="url(#routeGlow)">
+              <animate attributeName="stroke-dashoffset"
+                       from="140" to="0"
+                       dur="5s" repeatCount="indefinite"
+                       begin="2s"/>
+            </path>
+          </g>
+
+          <!-- Glow filter for pulse light -->
+          <defs>
+            <filter id="routeGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="1.5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- HUBS as pulsing interactive dots -->
+          <!-- Frankfurt -->
+          <g class="hub" transform="translate(482, 130)"
+             data-city="Frankfurt" data-country="Germany" data-tz="Europe/Berlin"
+             data-coords="50.1109° N · 8.6821° E" data-status="Hub · Operational">
+            <circle class="map-pulse" r="4"/>
+            <circle class="map-dot" r="3.5"/>
+            <circle r="14" fill="transparent"/>
+            <text class="map-label" x="8" y="3">FRA</text>
+          </g>
+          <!-- Moscow -->
+          <g class="hub" transform="translate(560, 105)"
+             data-city="Moscow" data-country="Russia" data-tz="Europe/Moscow"
+             data-coords="55.7558° N · 37.6173° E" data-status="Hub · Operational">
+            <circle class="map-pulse" r="4" style="animation-delay: 0.3s"/>
+            <circle class="map-dot" r="3.5"/>
+            <circle r="14" fill="transparent"/>
+            <text class="map-label" x="8" y="3">MOW</text>
+          </g>
+          <!-- Dubai -->
+          <g class="hub" transform="translate(600, 175)"
+             data-city="Dubai" data-country="UAE" data-tz="Asia/Dubai"
+             data-coords="25.2048° N · 55.2708° E" data-status="Hub · Operational">
+            <circle class="map-pulse" r="4" style="animation-delay: 0.6s"/>
+            <circle class="map-dot" r="3.5"/>
+            <circle r="14" fill="transparent"/>
+            <text class="map-label" x="8" y="3">DXB</text>
+          </g>
+          <!-- Singapore -->
+          <g class="hub" transform="translate(780, 270)"
+             data-city="Singapore" data-country="SG" data-tz="Asia/Singapore"
+             data-coords="1.3521° N · 103.8198° E" data-status="Hub · Operational">
+            <circle class="map-pulse" r="4" style="animation-delay: 1.2s"/>
+            <circle class="map-dot" r="3.5"/>
+            <circle r="14" fill="transparent"/>
+            <text class="map-label" x="8" y="3">SGP</text>
+          </g>
+          <!-- London -->
+          <g class="hub" transform="translate(440, 122)"
+             data-city="London" data-country="UK" data-tz="Europe/London"
+             data-coords="51.5074° N · 0.1278° W" data-status="Hub · Operational">
+            <circle class="map-pulse" r="4" style="animation-delay: 1.8s"/>
+            <circle class="map-dot" r="3.5"/>
+            <circle r="14" fill="transparent"/>
+            <text class="map-label" x="-32" y="3">LDN</text>
+          </g>
+          <!-- Hong Kong -->
+          <g class="hub" transform="translate(780, 175)"
+             data-city="Hong Kong" data-country="HK" data-tz="Asia/Hong_Kong"
+             data-coords="22.3193° N · 114.1694° E" data-status="Hub · Operational">
+            <circle class="map-pulse" r="4" style="animation-delay: 2.4s"/>
+            <circle class="map-dot" r="3.5"/>
+            <circle r="14" fill="transparent"/>
+            <text class="map-label" x="8" y="3">HKG</text>
+          </g>
+        </svg>
+
+        <!-- Tooltip container -->
+        <div class="hub-tooltip" id="hubTooltip">
+          <div class="tooltip-head">
+            <span class="tooltip-city" id="tt-city">—</span>
+            <span class="tooltip-time" id="tt-time">—:—</span>
+          </div>
+          <div class="tooltip-coords" id="tt-coords">—</div>
+          <div class="tooltip-status" id="tt-status">—</div>
+        </div>
+
+        <!-- Nearest hub badge -->
+        <div class="hub-nearest-badge" id="nearestBadge">Your nearest desk</div>
+      </div>
+    </div>
+
+    <!-- ===== Hero facts ===== -->
+    <div class="hero-facts">
+      <div class="hero-fact">
+        <div class="hero-fact-label">// Принцип</div>
+        <div class="hero-fact-value">Один менеджер на&nbsp;все задачи</div>
+      </div>
+      <div class="hero-fact">
+        <div class="hero-fact-label">// Оплата</div>
+        <div class="hero-fact-value">BTC · USDT · ETH</div>
+      </div>
+      <div class="hero-fact">
+        <div class="hero-fact-label">// SLA</div>
+        <div class="hero-fact-value">Отклик за&nbsp;15&nbsp;минут</div>
+      </div>
+      <div class="hero-fact">
+        <div class="hero-fact-label">// Discretion</div>
+        <div class="hero-fact-value">NDA для&nbsp;Private Desk</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== OPS BOARD ============== -->
+<section class="ops-board">
+  <div class="ops-label">
+    <span class="label">Operations Board</span>
+    <span class="label">Live · Сейчас</span>
+  </div>
+  <div class="ops-grid">
+    <div class="ops-cell">
+      <div class="ops-city">Frankfurt · DE</div>
+      <div class="ops-time" id="ops-fra">—:—</div>
+      <div class="ops-coords">50.1109° N · 8.6821° E</div>
+    </div>
+    <div class="ops-cell">
+      <div class="ops-city">Moscow · RU</div>
+      <div class="ops-time" id="ops-mow">—:—</div>
+      <div class="ops-coords">55.7558° N · 37.6173° E</div>
+    </div>
+    <div class="ops-cell">
+      <div class="ops-city">Dubai · AE</div>
+      <div class="ops-time" id="ops-dxb">—:—</div>
+      <div class="ops-coords">25.2048° N · 55.2708° E</div>
+    </div>
+    <div class="ops-cell">
+      <div class="ops-city">Singapore · SG</div>
+      <div class="ops-time" id="ops-sgp">—:—</div>
+      <div class="ops-coords">1.3521° N · 103.8198° E</div>
+    </div>
+    <div class="ops-cell">
+      <div class="ops-city">London · UK</div>
+      <div class="ops-time" id="ops-ldn">—:—</div>
+      <div class="ops-coords">51.5074° N · 0.1278° W</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SERVICES ============== -->
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div class="head-meta">
+        <span class="label">Protocol // 01 — Услуги</span>
+        <p>Четыре направления одного консьержа.</p>
+      </div>
+      <h2>Что делаем <strong>под ключ</strong></h2>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-head">
+          <span class="label">Vector // 01</span>
+          <svg class="service-arrow" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Crypto Finance</h3>
+        <div class="service-en label">Финансовое ядро</div>
+        <p class="service-desc">Обмен, переводы, OTC и&nbsp;займы. Прозрачные курсы, фиксация по&nbsp;запросу.</p>
+        <ul class="service-list">
+          <li>Обмен крипто ↔ фиат, 10+ направлений</li>
+          <li>Международные переводы</li>
+          <li>Крипто-займы и&nbsp;OTC-сделки</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-head">
+          <span class="label">Vector // 02</span>
+          <svg class="service-arrow" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Visa &amp; Mobility</h3>
+        <div class="service-en label">Свобода передвижения</div>
+        <p class="service-desc">От&nbsp;консультации до&nbsp;штампа. Три уровня сопровождения и&nbsp;поддержка в&nbsp;поездке.</p>
+        <ul class="service-list">
+          <li>Базовое, расширенное, премиум</li>
+          <li>Подготовка и&nbsp;проверка пакета</li>
+          <li>Travel и&nbsp;релокационная поддержка</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-head">
+          <span class="label">Vector // 03</span>
+          <svg class="service-arrow" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Private Client</h3>
+        <div class="service-en label">Для&nbsp;тех, кто&nbsp;ценит время</div>
+        <p class="service-desc">Конфиденциальный формат, крупные суммы, сложные маршруты.</p>
+        <ul class="service-list">
+          <li>Персональный менеджер 24/7</li>
+          <li>Срочные кейсы за&nbsp;4–6&nbsp;часов</li>
+          <li>VIP / Private Desk</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-head">
+          <span class="label">Vector // 04</span>
+          <svg class="service-arrow" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Business Solutions</h3>
+        <div class="service-en label">B2B-уровень</div>
+        <p class="service-desc">Расчёты, выплаты, корпоративные визы. Регулярные операции под&nbsp;договором.</p>
+        <ul class="service-list">
+          <li>Международные расчёты с&nbsp;партнёрами</li>
+          <li>Выплаты удалённым командам</li>
+          <li>Корпоративные визы и&nbsp;private service</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== PROCESS ============== -->
+<section class="block process-block" id="process">
+  <div class="wrap">
+    <div class="head">
+      <div class="head-meta">
+        <span class="label">Protocol // 02 — Процесс</span>
+        <p>От&nbsp;первого сообщения до&nbsp;закрытия задачи.</p>
+      </div>
+      <h2>Как мы&nbsp;<strong>работаем</strong></h2>
+    </div>
+
+    <div class="process-track">
+      <div class="process-grid">
+        <div class="step">
+          <div class="step-num">// 01 — Inbound</div>
+          <h3>Сообщение в&nbsp;Telegram</h3>
+          <p>Опишите задачу свободно. Менеджер свяжется в&nbsp;течение 15&nbsp;минут.</p>
+          <div class="step-time">≈ 15 минут</div>
+        </div>
+        <div class="step">
+          <div class="step-num">// 02 — Assess</div>
+          <h3>Курс, сроки, маршрут</h3>
+          <p>Рассчитываем оптимальный сценарий, фиксируем курс. Без&nbsp;скрытых комиссий.</p>
+          <div class="step-time">≈ 30–60 минут</div>
+        </div>
+        <div class="step">
+          <div class="step-num">// 03 — Execute</div>
+          <h3>Перевод и&nbsp;документы</h3>
+          <p>Выполняем операцию. На&nbsp;связи в&nbsp;реальном времени.</p>
+          <div class="step-time">от&nbsp;4&nbsp;часов</div>
+        </div>
+        <div class="step">
+          <div class="step-num">// 04 — Close</div>
+          <h3>Подтверждение</h3>
+          <p>Отчёт, документы и&nbsp;продолжение поддержки&nbsp;— travel, релокация.</p>
+          <div class="step-time">непрерывно</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== WHY ============== -->
+<section class="block">
+  <div class="wrap">
+    <div class="head">
+      <div class="head-meta">
+        <span class="label">Protocol // 03 — Почему X-Mint</span>
+        <p>Не&nbsp;обменник, не&nbsp;юрфирма, не&nbsp;тревел-агент. Один контакт&nbsp;— все троё.</p>
+      </div>
+      <h2>Шесть причин <strong>работать</strong> с&nbsp;нами</h2>
+    </div>
+
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-head">
+          <span class="why-num">// 01</span>
+          <svg class="why-icon" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="why-content">
+          <h3>Оплата в&nbsp;крипте</h3>
+          <p>Весь сервис — в&nbsp;USDT, BTC, ETH. Без&nbsp;банковских конверсий и&nbsp;SWIFT.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-head">
+          <span class="why-num">// 02</span>
+          <svg class="why-icon" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="why-content">
+          <h3>Сквозное ведение</h3>
+          <p>Один менеджер ведёт и&nbsp;финансы, и&nbsp;визы. Контекст не&nbsp;теряется.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-head">
+          <span class="why-num">// 03</span>
+          <svg class="why-icon" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="why-content">
+          <h3>Срочные кейсы</h3>
+          <p>Перевод, обмен или&nbsp;виза за&nbsp;4–6&nbsp;часов. Заточено под&nbsp;tempo.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-head">
+          <span class="why-num">// 04</span>
+          <svg class="why-icon" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="why-content">
+          <h3>Менеджер 24/7</h3>
+          <p>Личный консьерж в&nbsp;Telegram, доступный в&nbsp;любой часовой пояс.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-head">
+          <span class="why-num">// 05</span>
+          <svg class="why-icon" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="why-content">
+          <h3>Частные и&nbsp;бизнес</h3>
+          <p>Индивидуальные клиенты и&nbsp;компании. Клиенты в&nbsp;50+&nbsp;странах.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-head">
+          <span class="why-num">// 06</span>
+          <svg class="why-icon" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="why-content">
+          <h3>Конфиденциально</h3>
+          <p>Private Desk: NDA по&nbsp;умолчанию, выделенный канал.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== VISA TIERS ============== -->
+<section class="block" id="tiers">
+  <div class="wrap">
+    <div class="head">
+      <div class="head-meta">
+        <span class="label">Protocol // 04 — Visa Packages</span>
+        <p>Три уровня визового сопровождения.</p>
+      </div>
+      <h2>Визовые <strong>пакеты</strong></h2>
+    </div>
+
+    <div class="visa-tiers">
+      <div class="tier">
+        <div class="tier-head">
+          <span class="tier-num label">Tier I</span>
+          <span class="label">Self-Guided</span>
+        </div>
+        <div class="tier-name">Базовый</div>
+        <p class="tier-desc">Для&nbsp;опытных путешественников. Экспертиза по&nbsp;документам и&nbsp;консультация.</p>
+        <ul class="tier-features">
+          <li><svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Консультация и&nbsp;чек-лист</li>
+          <li><svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Проверка пакета документов</li>
+          <li><svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Оплата сборов в&nbsp;крипте</li>
+        </ul>
+        <a href="#cta" class="btn">Запросить</a>
+      </div>
+
+      <div class="tier featured">
+        <div class="tier-head">
+          <span class="tier-num label">Tier II</span>
+          <span class="tier-tag">Recommended</span>
+        </div>
+        <div class="tier-name">Расширенный</div>
+        <p class="tier-desc">Полное сопровождение: от&nbsp;сбора пакета до&nbsp;записи на&nbsp;подачу.</p>
+        <ul class="tier-features">
+          <li><svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Всё из&nbsp;Tier&nbsp;I</li>
+          <li><svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Подготовка анкет, запись</li>
+          <li><svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Финансовые документы</li>
+          <li><svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Travel support</li>
+        </ul>
+        <a href="#cta" class="btn btn-solid">Запросить</a>
+      </div>
+
+      <div class="tier">
+        <div class="tier-head">
+          <span class="tier-num label">Tier III</span>
+          <span class="label">Concierge</span>
+        </div>
+        <div class="tier-name">Премиум</div>
+        <p class="tier-desc">Сложные кейсы, срочность, релокация. Менеджер ведёт всё.</p>
+        <ul class="tier-features">
+          <li><svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Всё из&nbsp;Tier&nbsp;II</li>
+          <li><svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Срочный режим, релокация</li>
+          <li><svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Бюджетирование переезда</li>
+          <li><svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Менеджер 24/7</li>
+        </ul>
+        <a href="#cta" class="btn">Запросить</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== PRIVATE DESK ============== -->
+<section class="block private-block" id="private">
+  <div class="wrap">
+    <div class="private-grid">
+      <div>
+        <span class="label-rich">Private Desk · Confidential</span>
+        <h2>Тишина <strong>вокруг</strong> капитала.</h2>
+        <p>Отдельный канал для&nbsp;OTC-сделок и&nbsp;сложных мульти-юрисдикционных кейсов. NDA, выделенный менеджер, изолированная коммуникация.</p>
+        <a href="#cta" class="btn btn-rich">
+          Запросить доступ
+          <svg class="arrow" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+      <ul class="private-features">
+        <li><span>Минимальный объём сделки</span><span>от $100k</span></li>
+        <li><span>Среднее время отклика</span><span>≈ 7 минут</span></li>
+        <li><span>Соглашение о&nbsp;неразглашении</span><span>Обязательно</span></li>
+        <li><span>Канал коммуникации</span><span>Выделенный</span></li>
+        <li><span>Личный менеджер</span><span>24 / 7</span></li>
+        <li><span>Юрисдикции</span><span>50+</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CASES ============== -->
+<section class="block" id="cases">
+  <div class="wrap">
+    <div class="head">
+      <div class="head-meta">
+        <span class="label">Protocol // 05 — Кейсы</span>
+        <p>Сценарии из&nbsp;практики. Имена скрыты.</p>
+      </div>
+      <h2>Из&nbsp;<strong>практики</strong></h2>
+    </div>
+
+    <div class="cases-grid">
+      <div class="case">
+        <div class="case-meta">
+          <span class="case-id">Case <b>// 047</b></span>
+          <span class="case-tag">Crypto · Visa</span>
+        </div>
+        <h3>Виза в&nbsp;ОАЭ + перевод депозита за&nbsp;день</h3>
+        <div class="case-foot">
+          <span class="case-coord">25.20° N · 55.27° E</span>
+          <span class="case-result">≈ 5h</span>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-meta">
+          <span class="case-id">Case <b>// 062</b></span>
+          <span class="case-tag">OTC · B2B</span>
+        </div>
+        <h3>OTC-обмен $400k с&nbsp;фиксацией курса</h3>
+        <div class="case-foot">
+          <span class="case-coord">52.52° N · 13.40° E</span>
+          <span class="case-result">2 days</span>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-meta">
+          <span class="case-id">Case <b>// 081</b></span>
+          <span class="case-tag">Travel · Concierge</span>
+        </div>
+        <h3>Срочная Шенген-виза + отель в&nbsp;Милане</h3>
+        <div class="case-foot">
+          <span class="case-coord">45.46° N · 9.19° E</span>
+          <span class="case-result">24h</span>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-meta">
+          <span class="case-id">Case <b>// 094</b></span>
+          <span class="case-tag">Education · Crypto</span>
+        </div>
+        <h3>Оплата обучения в&nbsp;университете Лондона</h3>
+        <div class="case-foot">
+          <span class="case-coord">51.51° N · 0.13° W</span>
+          <span class="case-result">1 day</span>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-meta">
+          <span class="case-id">Case <b>// 103</b></span>
+          <span class="case-tag">B2B · Payroll</span>
+        </div>
+        <h3>Выплаты команде из&nbsp;14&nbsp;стран&nbsp;— раз в&nbsp;две недели</h3>
+        <div class="case-foot">
+          <span class="case-coord">Multi-jurisdiction</span>
+          <span class="case-result">2× / month</span>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-meta">
+          <span class="case-id">Case <b>// 118</b></span>
+          <span class="case-tag">Relocation · Premium</span>
+        </div>
+        <h3>Релокация семьи в&nbsp;Португалию под&nbsp;ключ</h3>
+        <div class="case-foot">
+          <span class="case-coord">38.72° N · 9.14° W</span>
+          <span class="case-result">3 weeks</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FAQ ============== -->
+<section class="block faq-block" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <div class="head-meta">
+        <span class="label">Protocol // 06 — FAQ</span>
+        <p>До&nbsp;первого разговора с&nbsp;менеджером.</p>
+      </div>
+      <h2>Частые <strong>вопросы</strong></h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q-wrap">
+          <div class="faq-num">// 01</div>
+          <div class="faq-q"><span class="faq-q-text">В&nbsp;каких странах вы&nbsp;работаете?</span><span class="faq-toggle">+</span></div>
+        </div>
+        <div class="faq-a-wrap"><div class="faq-a">Мы&nbsp;работаем с&nbsp;клиентами в&nbsp;50+&nbsp;странах. Под каждую юрисдикцию подбирается оптимальный маршрут&nbsp;— как для&nbsp;денег, так&nbsp;и&nbsp;для&nbsp;документов.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q-wrap">
+          <div class="faq-num">// 02</div>
+          <div class="faq-q"><span class="faq-q-text">Какие криптовалюты принимаете в&nbsp;оплату?</span><span class="faq-toggle">+</span></div>
+        </div>
+        <div class="faq-a-wrap"><div class="faq-a">Основные сети: USDT (TRC-20, ERC-20, TON), BTC, ETH. По&nbsp;запросу&nbsp;— USDC, BNB, SOL и&nbsp;другие. Менеджер подскажет оптимальную сеть с&nbsp;точки зрения комиссии.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q-wrap">
+          <div class="faq-num">// 03</div>
+          <div class="faq-q"><span class="faq-q-text">Сколько занимает срочный кейс?</span><span class="faq-toggle">+</span></div>
+        </div>
+        <div class="faq-a-wrap"><div class="faq-a">Стандартное окно&nbsp;— 4–6&nbsp;часов от&nbsp;момента согласования до&nbsp;завершения операции. Это касается перевода, обмена и&nbsp;финансовой части визовой подачи.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q-wrap">
+          <div class="faq-num">// 04</div>
+          <div class="faq-q"><span class="faq-q-text">Как вы&nbsp;обеспечиваете конфиденциальность?</span><span class="faq-toggle">+</span></div>
+        </div>
+        <div class="faq-a-wrap"><div class="faq-a">Для&nbsp;Private Desk и&nbsp;OTC-сделок мы&nbsp;используем выделенные каналы коммуникации, NDA по&nbsp;умолчанию и&nbsp;ограниченный круг лиц с&nbsp;доступом к&nbsp;кейсу.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q-wrap">
+          <div class="faq-num">// 05</div>
+          <div class="faq-q"><span class="faq-q-text">Есть&nbsp;ли минимальная сумма?</span><span class="faq-toggle">+</span></div>
+        </div>
+        <div class="faq-a-wrap"><div class="faq-a">Для&nbsp;стандартных операций минимума, как&nbsp;правило, нет. Для&nbsp;Private Desk минимальный объём сделки&nbsp;— от&nbsp;$100k.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q-wrap">
+          <div class="faq-num">// 06</div>
+          <div class="faq-q"><span class="faq-q-text">Чем X-Mint отличается от&nbsp;обычного обменника?</span><span class="faq-toggle">+</span></div>
+        </div>
+        <div class="faq-a-wrap"><div class="faq-a">Обменник&nbsp;— это одна транзакция. X-Mint&nbsp;— это сквозное ведение задачи. Один контакт вместо четырёх сервисов.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CTA — DARK CLOSING ============== -->
+<section class="cta-block" id="cta">
+  <div class="wrap">
+    <!-- Mini crest -->
+    <div class="cta-mini-crest">
+      <svg viewBox="0 0 200 200" fill="none">
+        <defs>
+          <linearGradient id="goldGradCta" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F0D89A"/>
+            <stop offset="100%" stop-color="#9C7E3F"/>
+          </linearGradient>
+        </defs>
+        <circle cx="100" cy="100" r="62" stroke="#C9A96A" stroke-width="0.8" opacity="0.4" fill="none"/>
+        <ellipse cx="100" cy="100" rx="62" ry="22" stroke="#C9A96A" stroke-width="0.6" opacity="0.4" fill="none"/>
+        <ellipse cx="100" cy="100" rx="22" ry="62" stroke="#C9A96A" stroke-width="0.6" opacity="0.4" fill="none"/>
+        <path d="M40 30 L160 170" stroke="url(#goldGradCta)" stroke-width="14" fill="none"/>
+        <path d="M160 30 L40 170" stroke="url(#goldGradCta)" stroke-width="14" fill="none"/>
+      </svg>
+    </div>
+    <span class="label">Initiate · Связаться с&nbsp;консьержем</span>
+    <h2>Откройте <strong>кейс</strong>.<br>Менеджер ответит за&nbsp;15&nbsp;минут.</h2>
+    <p>Опишите задачу свободно&nbsp;— переводом, обменом или&nbsp;визой. Вернёмся с&nbsp;маршрутом.</p>
+    <div class="cta-actions">
+      <a href="https://t.me/" class="btn btn-dark-solid">
+        Написать в&nbsp;Telegram
+        <svg class="arrow" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+      <a href="mailto:hello@x-mint.io" class="btn btn-dark-ghost">hello@x-mint.io</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 28 28" fill="none">
+              <defs>
+                <linearGradient id="goldGradFoot" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F0D89A"/>
+                  <stop offset="100%" stop-color="#9C7E3F"/>
+                </linearGradient>
+              </defs>
+              <circle cx="14" cy="14" r="11" stroke="url(#goldGradFoot)" stroke-width="0.7" opacity="0.5"/>
+              <path d="M14 3 V25 M3 14 H25" stroke="url(#goldGradFoot)" stroke-width="0.5" opacity="0.3"/>
+              <path d="M7 7 L21 21 M21 7 L7 21" stroke="url(#goldGradFoot)" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>X-MINT <small>LLC. Group</small></span>
+        </a>
+        <p>Международный крипто-финансовый и&nbsp;визовый консьерж. Один менеджер&nbsp;— все границы и&nbsp;любая валюта.</p>
+        <span class="label">Operating since 2024 · Confidential by default</span>
+      </div>
+      <div class="foot-col">
+        <h4>Услуги</h4>
+        <ul>
+          <li><a href="#services">Crypto Finance</a></li>
+          <li><a href="#services">Visa &amp; Mobility</a></li>
+          <li><a href="#services">Private Client</a></li>
+          <li><a href="#services">Business Solutions</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Компания</h4>
+        <ul>
+          <li><a href="#process">Протокол</a></li>
+          <li><a href="#cases">Кейсы</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#private">Private Desk</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Контакт</h4>
+        <ul>
+          <li><a href="#">Telegram</a></li>
+          <li><a href="#">hello@x-mint.io</a></li>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">Signal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 X-MINT LLC. Group · ALL RIGHTS RESERVED</div>
+      <div class="foot-bottom-right">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">AML / KYC</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== Nav background switching (dark over hero, light otherwise) =====
+  const nav = document.getElementById('navBar');
+  const hero = document.querySelector('.hero');
+  const switchNavMode = () => {
+    if (!hero || !nav) return;
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    if (heroBottom < 80) {
+      nav.classList.add('light-mode');
+    } else {
+      nav.classList.remove('light-mode');
+    }
+  };
+  switchNavMode();
+  window.addEventListener('scroll', switchNavMode, { passive: true });
+
+  // ===== World clocks =====
+  function updateClocks() {
+    const cities = [
+      { id: 't-fra', tz: 'Europe/Berlin' },
+      { id: 't-mow', tz: 'Europe/Moscow' },
+      { id: 't-dxb', tz: 'Asia/Dubai' },
+      { id: 't-sgp', tz: 'Asia/Singapore' },
+      { id: 't-ldn', tz: 'Europe/London' },
+      { id: 't-hkg', tz: 'Asia/Hong_Kong' },
+      { id: 'ops-fra', tz: 'Europe/Berlin' },
+      { id: 'ops-mow', tz: 'Europe/Moscow' },
+      { id: 'ops-dxb', tz: 'Asia/Dubai' },
+      { id: 'ops-sgp', tz: 'Asia/Singapore' },
+      { id: 'ops-ldn', tz: 'Europe/London' }
+    ];
+    cities.forEach(c => {
+      const el = document.getElementById(c.id);
+      if (!el) return;
+      const t = new Intl.DateTimeFormat('en-GB', {
+        timeZone: c.tz, hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(new Date());
+      el.textContent = t;
+    });
+  }
+  updateClocks();
+  setInterval(updateClocks, 30000);
+
+  // ===== Live ticker =====
+  const fmt = (n, d=2) => {
+    if (n === null || n === undefined || !isFinite(n)) return '—';
+    return n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  };
+  const fmtDelta = (pct) => {
+    if (pct === null || pct === undefined || !isFinite(pct)) return { txt: '—', cls: 'flat' };
+    const sign = pct > 0 ? '+' : '';
+    const cls = pct > 0.05 ? 'up' : pct < -0.05 ? 'down' : 'flat';
+    return { txt: `${sign}${pct.toFixed(2)}%`, cls };
+  };
+  function buildTickerItem(pair, price, deltaPct, digits = 2) {
+    const d = fmtDelta(deltaPct);
+    return `<span class="ticker-item">
+      <span class="ticker-pair">${pair}</span>
+      <span class="ticker-price">${fmt(price, digits)}</span>
+      <span class="ticker-delta ${d.cls}">${d.txt}</span>
+    </span>`;
+  }
+  const sep = `<span class="ticker-sep"></span>`;
+
+  async function fetchMarkets() {
+    const out = [];
+    let btcUsd = null, ethUsd = null;
+    try {
+      const cg = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether&vs_currencies=usd,rub&include_24hr_change=true').then(r => r.json());
+      if (cg && cg.bitcoin) {
+        btcUsd = cg.bitcoin.usd;
+        out.push(buildTickerItem('BTC / USD', cg.bitcoin.usd, cg.bitcoin.usd_24h_change, 0));
+        if (cg.bitcoin.rub) out.push(buildTickerItem('BTC / RUB', cg.bitcoin.rub, null, 0));
+      }
+      if (cg && cg.ethereum) {
+        ethUsd = cg.ethereum.usd;
+        out.push(buildTickerItem('ETH / USD', cg.ethereum.usd, cg.ethereum.usd_24h_change, 0));
+        if (cg.ethereum.rub) out.push(buildTickerItem('ETH / RUB', cg.ethereum.rub, null, 0));
+      }
+      if (cg && cg.tether) out.push(buildTickerItem('USDT / USD', cg.tether.usd, cg.tether.usd_24h_change, 4));
+    } catch (e) { console.warn('CoinGecko failed', e); }
+
+    try {
+      const fx = await fetch('https://open.er-api.com/v6/latest/USD').then(r => r.json());
+      if (fx && fx.rates) {
+        const r = fx.rates;
+        if (r.RUB) out.push(buildTickerItem('USDT / RUB', r.RUB, null, 2));
+        if (r.EUR) out.push(buildTickerItem('USDT / EUR', r.EUR, null, 4));
+        if (r.GBP) out.push(buildTickerItem('USDT / GBP', r.GBP, null, 4));
+        if (r.AED) out.push(buildTickerItem('USDT / AED', r.AED, null, 4));
+        if (r.CHF) out.push(buildTickerItem('USDT / CHF', r.CHF, null, 4));
+        if (r.SGD) out.push(buildTickerItem('USDT / SGD', r.SGD, null, 4));
+        if (r.HKD) out.push(buildTickerItem('USDT / HKD', r.HKD, null, 4));
+        if (r.JPY) out.push(buildTickerItem('USDT / JPY', r.JPY, null, 2));
+        if (r.TRY) out.push(buildTickerItem('USDT / TRY', r.TRY, null, 2));
+        if (r.RUB) out.push(buildTickerItem('USD / RUB', r.RUB, null, 2));
+        if (r.EUR && r.RUB) out.push(buildTickerItem('EUR / RUB', r.RUB / r.EUR, null, 2));
+        if (r.EUR) out.push(buildTickerItem('EUR / USD', 1 / r.EUR, null, 4));
+        if (r.GBP) out.push(buildTickerItem('GBP / USD', 1 / r.GBP, null, 4));
+      }
+    } catch (e) { console.warn('FX failed', e); }
+
+    const track = document.getElementById('tickerTrack');
+    if (!track) return;
+    if (out.length === 0) {
+      track.innerHTML = `<span class="ticker-item"><span class="ticker-pair">Markets · Awaiting data</span></span>`;
+      return;
+    }
+    const strip = out.join(sep);
+    track.innerHTML = strip + sep + strip + sep;
+  }
+  fetchMarkets();
+  setInterval(fetchMarkets, 5 * 60 * 1000);
+
+  // ===== Map hub tooltips =====
+  const mapWrap = document.getElementById('worldMap');
+  const tooltip = document.getElementById('hubTooltip');
+  const ttCity = document.getElementById('tt-city');
+  const ttTime = document.getElementById('tt-time');
+  const ttCoords = document.getElementById('tt-coords');
+  const ttStatus = document.getElementById('tt-status');
+
+  function showHubTooltip(hub) {
+    if (!mapWrap || !tooltip) return;
+    const city = hub.dataset.city;
+    const country = hub.dataset.country;
+    const tz = hub.dataset.tz;
+    const coords = hub.dataset.coords;
+    const status = hub.dataset.status;
+
+    // Get hub position relative to map wrapper
+    const wrapRect = mapWrap.getBoundingClientRect();
+    const hubRect = hub.getBoundingClientRect();
+    const x = hubRect.left + hubRect.width / 2 - wrapRect.left;
+    const y = hubRect.top + hubRect.height / 2 - wrapRect.top;
+
+    // Update tooltip content
+    ttCity.textContent = `${city} · ${country}`;
+    ttCoords.textContent = coords;
+    ttStatus.textContent = status;
+
+    // Update local time
+    try {
+      const t = new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(new Date());
+      ttTime.textContent = t;
+    } catch (e) {
+      ttTime.textContent = '—:—';
+    }
+
+    // Position tooltip
+    tooltip.style.left = x + 'px';
+    tooltip.style.top = y + 'px';
+    tooltip.classList.add('visible');
+  }
+
+  function hideHubTooltip() {
+    if (tooltip) tooltip.classList.remove('visible');
+  }
+
+  document.querySelectorAll('.hub').forEach(hub => {
+    hub.addEventListener('mouseenter', () => showHubTooltip(hub));
+    hub.addEventListener('mouseleave', hideHubTooltip);
+    hub.addEventListener('focus', () => showHubTooltip(hub));
+    hub.addEventListener('blur', hideHubTooltip);
+  });
+
+  // ===== Reveal on scroll =====
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.head, .service-card, .step, .why-item, .tier, .case, .faq-item, .ops-cell, .hero-headline, .hero-sub, .hero-cta, .hero-fact, .crest-area, .world-map-section').forEach(el => {
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+
+  // ===== Service card spotlight =====
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 100;
+      const y = ((e.clientY - r.top) / r.height) * 100;
+      card.style.setProperty('--mx', x + '%');
+      card.style.setProperty('--my', y + '%');
+    });
+  });
+
+  // ===== FAQ accordion =====
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const toggle = item.querySelector('.faq-toggle');
+    const wrap = item.querySelector('.faq-q-wrap');
+    if (!wrap) return;
+    wrap.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(other => {
+        other.classList.remove('open');
+        const t = other.querySelector('.faq-toggle');
+        if (t) t.textContent = '+';
+      });
+      // Toggle current
+      if (!isOpen) {
+        item.classList.add('open');
+        if (toggle) toggle.textContent = '−';
+      }
+    });
+  });
+
+  // ===== Crest 3D parallax + click spin =====
+  const crest = document.getElementById('heroCrest');
+  if (crest) {
+    const crestSvg = crest.querySelector('svg');
+    let crestRect = null;
+
+    function updateCrestRect() {
+      crestRect = crest.getBoundingClientRect();
+    }
+    updateCrestRect();
+    window.addEventListener('resize', updateCrestRect);
+    window.addEventListener('scroll', updateCrestRect, { passive: true });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!crestRect || crest.classList.contains('spin')) return;
+      // Distance from cursor to crest center
+      const cx = crestRect.left + crestRect.width / 2;
+      const cy = crestRect.top + crestRect.height / 2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      // Limit influence radius
+      const maxDist = 600;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist > maxDist) {
+        crestSvg.style.setProperty('--rx', '0deg');
+        crestSvg.style.setProperty('--ry', '0deg');
+        return;
+      }
+      const factor = 1 - (dist / maxDist);
+      const ry = (dx / 30) * factor;
+      const rx = (-dy / 30) * factor;
+      crestSvg.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+      crestSvg.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+    });
+
+    crest.addEventListener('click', () => {
+      if (crest.classList.contains('spin')) return;
+      crestSvg.style.setProperty('--rx', '0deg');
+      crestSvg.style.setProperty('--ry', '0deg');
+      crest.classList.add('spin');
+      setTimeout(() => crest.classList.remove('spin'), 1400);
+    });
+  }
+
+  // ===== Nearest hub detection (geolocation + Haversine) =====
+  // Hubs with their real lat/lng coordinates
+  const HUBS = [
+    { code: 'FRA', lat: 50.1109, lng: 8.6821 },
+    { code: 'MOW', lat: 55.7558, lng: 37.6173 },
+    { code: 'DXB', lat: 25.2048, lng: 55.2708 },
+    { code: 'SGP', lat: 1.3521, lng: 103.8198 },
+    { code: 'LDN', lat: 51.5074, lng: -0.1278 },
+    { code: 'HKG', lat: 22.3193, lng: 114.1694 }
+  ];
+
+  function haversineDistance(lat1, lng1, lat2, lng2) {
+    const R = 6371; // km
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLng = (lng2 - lng1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) ** 2 +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLng / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function highlightNearestHub(userLat, userLng) {
+    let nearest = null;
+    let minDist = Infinity;
+    HUBS.forEach(hub => {
+      const d = haversineDistance(userLat, userLng, hub.lat, hub.lng);
+      if (d < minDist) { minDist = d; nearest = hub; }
+    });
+    if (!nearest) return;
+
+    const hubEl = document.querySelector(`.hub[data-city][transform]:not(.hidden)[data-coords*="${nearest.lat.toFixed(2)}"]`);
+    // Fallback: match by data-tz mapping
+    const tzMap = {
+      'FRA': 'Europe/Berlin',
+      'MOW': 'Europe/Moscow',
+      'DXB': 'Asia/Dubai',
+      'SGP': 'Asia/Singapore',
+      'LDN': 'Europe/London',
+      'HKG': 'Asia/Hong_Kong'
+    };
+    const targetTz = tzMap[nearest.code];
+    const matchedHub = document.querySelector(`.hub[data-tz="${targetTz}"]`);
+    if (!matchedHub) return;
+
+    matchedHub.classList.add('nearest');
+
+    // Position the badge
+    const badge = document.getElementById('nearestBadge');
+    const mapWrap = document.getElementById('worldMap');
+    if (!badge || !mapWrap) return;
+
+    const wrapRect = mapWrap.getBoundingClientRect();
+    const hubRect = matchedHub.getBoundingClientRect();
+    const x = hubRect.left + hubRect.width / 2 - wrapRect.left;
+    const y = hubRect.top + hubRect.height / 2 - wrapRect.top;
+
+    badge.style.left = x + 'px';
+    badge.style.top = y + 'px';
+    badge.classList.add('visible');
+  }
+
+  // Try to get user location (silently — no prompt spam)
+  function tryNearestHub() {
+    if (!navigator.geolocation) return;
+    // Use IP-based fallback first via timezone, then browser geolocation as upgrade
+    try {
+      const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      // Quick mapping from common timezones to nearest hubs
+      const tzToCoords = {
+        'Europe/Moscow': [55.7558, 37.6173],
+        'Europe/Berlin': [50.1109, 8.6821],
+        'Europe/London': [51.5074, -0.1278],
+        'Europe/Paris': [48.8566, 2.3522],
+        'Europe/Madrid': [40.4168, -3.7038],
+        'Europe/Rome': [41.9028, 12.4964],
+        'Europe/Amsterdam': [52.3676, 4.9041],
+        'Europe/Vienna': [48.2082, 16.3738],
+        'Europe/Warsaw': [52.2297, 21.0122],
+        'Europe/Istanbul': [41.0082, 28.9784],
+        'Asia/Dubai': [25.2048, 55.2708],
+        'Asia/Singapore': [1.3521, 103.8198],
+        'Asia/Hong_Kong': [22.3193, 114.1694],
+        'Asia/Tokyo': [35.6762, 139.6503],
+        'Asia/Shanghai': [31.2304, 121.4737],
+        'America/New_York': [40.7128, -74.0060],
+        'America/Los_Angeles': [34.0522, -118.2437],
+        'America/Chicago': [41.8781, -87.6298]
+      };
+      const coords = tzToCoords[userTz];
+      if (coords) {
+        // Wait a bit for layout to settle, then highlight
+        setTimeout(() => highlightNearestHub(coords[0], coords[1]), 1200);
+      }
+    } catch (e) {
+      console.warn('TZ-based nearest hub failed', e);
+    }
+  }
+
+  // Reposition badge on resize
+  window.addEventListener('resize', () => {
+    const matched = document.querySelector('.hub.nearest');
+    const badge = document.getElementById('nearestBadge');
+    const mapWrap = document.getElementById('worldMap');
+    if (matched && badge && mapWrap) {
+      const wrapRect = mapWrap.getBoundingClientRect();
+      const hubRect = matched.getBoundingClientRect();
+      const x = hubRect.left + hubRect.width / 2 - wrapRect.left;
+      const y = hubRect.top + hubRect.height / 2 - wrapRect.top;
+      badge.style.left = x + 'px';
+      badge.style.top = y + 'px';
+    }
+  });
+
+  tryNearestHub();
+</script>
+
+</body>
+</html>
